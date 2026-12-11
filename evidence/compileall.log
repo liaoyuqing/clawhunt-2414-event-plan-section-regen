@@ -1,0 +1,2 @@
+﻿$ python -m compileall -q app scripts tools
+EXIT=0

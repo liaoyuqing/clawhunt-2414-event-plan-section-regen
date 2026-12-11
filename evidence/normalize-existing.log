@@ -1,0 +1,10 @@
+$ python tools/normalize_existing.py  # demo sqlite db: 2 drafts, one non-canonical
+NORMALIZED 5d0a4167-0daa-4a30-90dd-31ea5759ca32
+SKIPPED 0c3b7c2a-8dd1-4ab3-a21a-12726cba48b4
+RESULT: OK
+EXIT=0
+$ python tools/normalize_existing.py  # second run
+SKIPPED 5d0a4167-0daa-4a30-90dd-31ea5759ca32
+SKIPPED 0c3b7c2a-8dd1-4ab3-a21a-12726cba48b4
+RESULT: OK
+EXIT=0

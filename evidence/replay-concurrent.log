@@ -1,0 +1,5 @@
+$ python -m pytest -o addopts= -q --no-header --color=no tests/test_replay_concurrent.py
+...                                                                      [100%]
+3 passed in 1.22s
+
+EXIT=0

@@ -1,0 +1,4 @@
+﻿$ python -m pytest -o addopts= -q --no-header --color=no tests/test_outbox.py
+...                                                                      [100%]
+3 passed in 0.38s
+EXIT=0

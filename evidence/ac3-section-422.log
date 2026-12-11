@@ -1,0 +1,4 @@
+[AC3] section=budget POST -> HTTP 422
+[AC3] body={"allowed": ["agenda", "roles", "materials", "promotion_plan", "risks"], "code": "UNKNOWN_SECTION", "detail": [{"ctx": {"expected": "'agenda', 'roles', 'materials', 'promotion_plan' or 'risks'"}, "input": "budget", "loc": ["path", "section"], "msg": "Input should be 'agenda', 'roles', 'materials', 'promotion_plan' or 'risks'", "type": "enum"}], "message": "section 不在允许取值范围内"}
+[AC3] allowed=["agenda", "roles", "materials", "promotion_plan", "risks"]
+[AC3] RESULT status_422_unknown_section=True

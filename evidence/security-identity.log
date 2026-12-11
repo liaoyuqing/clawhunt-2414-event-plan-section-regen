@@ -1,0 +1,9 @@
+[SEC] no header -> HTTP 401 code=OPERATOR_NOT_AUTHENTICATED
+[SEC] only X-Operator-Id (no signature) -> HTTP 401 code=SIGNATURE_INVALID
+[SEC] malformed header -> HTTP 401 code=OPERATOR_NOT_AUTHENTICATED
+[SEC] operator without configured secret -> HTTP 401 code=SIGNATURE_INVALID reason=unknown_operator
+[SEC] operator with secret but absent from operators table -> HTTP 403 code=OPERATOR_FORBIDDEN
+[SEC] inactive operator (signed) -> HTTP 403 code=OPERATOR_FORBIDDEN
+[SEC] draft_id=bad..id -> HTTP 422 code=INVALID_DRAFT_ID
+[SEC] instruction 201 chars -> HTTP 422 code=INSTRUCTION_TOO_LONG
+[SEC] RESULT identity_and_input_validation=True

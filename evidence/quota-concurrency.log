@@ -1,0 +1,5 @@
+﻿$ python -m pytest -o addopts= -q --no-header --color=no -s tests/test_transaction_gate.py tests/test_quota.py -k 'concurrent or lost_between or peek or precheck'
+.......
+7 passed, 8 deselected in 0.86s
+
+EXIT=0

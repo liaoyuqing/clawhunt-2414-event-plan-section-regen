@@ -1,0 +1,12 @@
+[SIG] wrong signature -> HTTP 401 body={"code": "SIGNATURE_INVALID", "message": "请求签名与请求内容不匹配", "detail": {"operator_id": "ops_demo", "method": "POST", "path": "/api/ops/event-plans/32bdbf67-42a5-499b-bdd8-f799e31e2ecf/sections/agenda/regenerate"}}
+[SIG] stale timestamp (-600s) -> HTTP 401 body={"code": "OPERATOR_TIMESTAMP_OUT_OF_WINDOW", "message": "请求时间戳超出允许的时间窗口", "detail": {"skew_seconds": 600.357, "window_seconds": 120}}
+[SIG] first use of signature -> HTTP 202
+[SIG] replay same signature -> HTTP 401 body={"code": "SIGNATURE_INVALID", "message": "请求签名已被使用（重放被拒绝）", "detail": {"operator_id": "ops_demo", "window_seconds": 120}}
+[SIG] correct signature (AuthedClient) -> HTTP 202
+[SIG] REPLAY_GUARD_SCOPE=database
+[SIG] cross_instance_replay=HTTP 401 scope=database
+[SIG] cross_instance_first_use -> HTTP 202
+[SIG] SIGNATURE_REQUIRED_ALWAYS=True (无未签名放行分支：APP_TRUST_OPERATOR_HEADER 已删除)
+[SIG] window_seconds=120 (仅限制时钟偏差，不是重放空间)
+[SIG] nonce_unique_constraint=PASS (signature PK + INSERT ON CONFLICT DO NOTHING, rowcount==0 -> 401)
+[SIG] RESULT signature_chain_ok=True

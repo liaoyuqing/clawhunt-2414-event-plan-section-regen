@@ -1,0 +1,4 @@
+﻿$ python -m pytest -o addopts= -q --no-header --color=no tests/test_original_unchanged.py
+....                                                                     [100%]
+4 passed in 0.53s
+EXIT=0

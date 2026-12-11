@@ -1,0 +1,5 @@
+$ python -m pytest -o addopts= -q --no-header --color=no tests/test_security_identity.py
+....................                                                     [100%]
+20 passed in 0.95s
+
+EXIT=0

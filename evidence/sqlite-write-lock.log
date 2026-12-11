@@ -1,0 +1,6 @@
+LOCK_ORDER acquired_by_rival=False rival_error=database is locked
+.SERIALIZED results=[202, 202] peak_concurrent=1 drafts=3 quota_used=2 outbox=2
+.WRITE_CONFLICT status=503 code=DB_WRITE_LOCK_UNAVAILABLE dialect=sqlite counts_before=(1, 0, 0) counts_after=(1, 0, 0)
+.OUTBOX_WRITE_CONFLICT raised=WriteLockUnavailable silent_retry=False
+.
+4 passed in 1.04s

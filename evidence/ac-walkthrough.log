@@ -1,0 +1,9 @@
+﻿$ python scripts/ac_walkthrough.py
+[AC1] pending_review 重写 202，其余 4 章节规范化字节一致
+[AC2] effective 草稿 409，数据库与原草稿均未变
+[AC3] 非法 section 422 UNKNOWN_SECTION，allowed 五值
+[AC4] 原草稿 content_text 与状态均未变
+[EXTRA1] instruction 201 码点 422 INSTRUCTION_TOO_LONG，未调用模型
+RESULT: PASS ac=4 extras=1
+
+EXIT=0

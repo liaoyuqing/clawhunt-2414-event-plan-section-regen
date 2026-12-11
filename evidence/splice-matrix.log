@@ -1,0 +1,17 @@
+MATRIX class=compact status=202 other_sections_byte_identical=4/4 target_changed=True other_sha256=dbeb30ac9939502b,be9d11cb4531ffe8,5ca9240add06ea03,8d4de5aad46d5ce0
+.MATRIX class=indent_four status=202 other_sections_byte_identical=4/4 target_changed=True other_sha256=f775d23594332da2,d12c5a4140c74387,f5496efc699ef4eb,732bec71be7f7152
+.MATRIX class=tab_indent status=202 other_sections_byte_identical=4/4 target_changed=True other_sha256=874d61be8071cc3e,26b181efd87fe2e8,7b71727cc4951793,aa9e56740ed3d587
+.MATRIX class=unicode_escaped status=202 other_sections_byte_identical=4/4 target_changed=True other_sha256=0fd66bc51fe61f20,8c46ad18e7a80cce,1329db227264bcde,cd5a9bd4f4f7458e
+.MATRIX class=escaped_solidus status=202 other_sections_byte_identical=4/4 target_changed=True other_sha256=dbeb30ac9939502b,be9d11cb4531ffe8,beb63efb00a44383,8d4de5aad46d5ce0
+.MATRIX class=reversed_keys status=202 other_sections_byte_identical=4/4 target_changed=True other_sha256=4e79947fe77a2b02,463afd7ade0c2929,b7a63fc5fdda5493,2dc2b3becffb8a4d
+.MATRIX class=big_integers status=202 other_sections_byte_identical=4/4 target_changed=True other_sha256=c8572fe25598b411,8a5b63fb6d616cd5,776d947e72e50874,65c9398efb91da2d
+.MATRIX class=floats status=202 other_sections_byte_identical=4/4 target_changed=True other_sha256=c8572fe25598b411,8a5b63fb6d616cd5,776d947e72e50874,dce57b1fe2135e57
+.MATRIX class=literals status=202 other_sections_byte_identical=4/4 target_changed=True other_sha256=dbeb30ac9939502b,be9d11cb4531ffe8,5ca9240add06ea03,0be9dae315c9e8c2
+.MATRIX class=nested_arrays status=202 other_sections_byte_identical=4/4 target_changed=True other_sha256=c8572fe25598b411,8a5b63fb6d616cd5,66377fe5b940c5bf,ec398ec9d610df68
+.MATRIX class=newline_strings status=202 other_sections_byte_identical=4/4 target_changed=True other_sha256=c8572fe25598b411,8a5b63fb6d616cd5,776d947e72e50874,1a70b2443849dbc2
+.MATRIX class=emoji_surrogates status=202 other_sections_byte_identical=4/4 target_changed=True other_sha256=0fd66bc51fe61f20,8c46ad18e7a80cce,1329db227264bcde,af983071351bc564
+.MATRIX class=json_like_string status=202 other_sections_byte_identical=4/4 target_changed=True other_sha256=c8572fe25598b411,8a5b63fb6d616cd5,776d947e72e50874,c5ffaa829f8900b1
+.MATRIX class=crlf status=202 other_sections_byte_identical=4/4 target_changed=True other_sha256=4bd5b0c6dc543e68,edc28506be3ee355,422e82773b836551,9d7e255ac8adabf7
+RESULT: PASS cases=14 byte_identical=4/4
+.
+14 passed in 0.62s

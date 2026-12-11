@@ -1,0 +1,6 @@
+AC1 other_sections_byte_identical=True
+AC2 effective_draft=409
+AC3 unknown_section=422
+AC4 original_unchanged=True
+DEMO operator_id=ops_demo secret_sha256=3eb1bd439947eb762998e566ccc2e099c791118b2f40579cc4f7da2b5061b7f9
+EXIT=0

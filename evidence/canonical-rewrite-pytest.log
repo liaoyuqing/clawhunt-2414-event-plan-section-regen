@@ -1,0 +1,4 @@
+﻿$ python -m pytest -o addopts= -q --no-header --color=no tests/test_canonical_rewrite.py
+.....                                                                    [100%]
+5 passed in 0.48s
+EXIT=0

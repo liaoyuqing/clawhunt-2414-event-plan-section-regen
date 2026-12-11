@@ -1,0 +1,58 @@
+$ python tools/extract_section_schema.py agenda
+{
+  "$id": "https://clawhunt.example/schemas/ops/event_plan.v1.agenda.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "items": {
+    "additionalProperties": false,
+    "properties": {
+      "end": {
+        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+        "type": "string"
+      },
+      "format": {
+        "enum": [
+          "开场",
+          "主题分享",
+          "圆桌讨论",
+          "资源对接",
+          "闭门问答",
+          "参观走访",
+          "自由交流"
+        ],
+        "type": "string"
+      },
+      "owner_role": {
+        "maxLength": 40,
+        "minLength": 1,
+        "type": "string"
+      },
+      "purpose": {
+        "maxLength": 120,
+        "type": "string"
+      },
+      "start": {
+        "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$",
+        "type": "string"
+      },
+      "title": {
+        "maxLength": 60,
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "required": [
+      "start",
+      "end",
+      "title",
+      "format",
+      "owner_role"
+    ],
+    "type": "object"
+  },
+  "maxItems": 20,
+  "minItems": 3,
+  "title": "ops.event_plan 子 Schema：议程",
+  "type": "array"
+}
+RESULT: OK section=agenda type=array required=5
+EXIT=0

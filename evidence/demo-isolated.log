@@ -1,0 +1,5 @@
+$ python -m pytest -o addopts= -q --no-header --color=no tests/test_demo_isolated.py
+...                                                                      [100%]
+3 passed in 0.47s
+
+EXIT=0

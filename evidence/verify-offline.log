@@ -1,0 +1,27 @@
+﻿$ python scripts/verify_offline.py
+[PASS] layout=compact target_changed=True other_sections_byte_identical=4/4 roles=3e64a5b12f25931a materials=0e17739c6cdc00c4 promotion_plan=dec9465c90c6cc13 risks=de9faffdc3a7f6e8
+[PASS] layout=indent_four target_changed=True other_sections_byte_identical=4/4 roles=4e5bb5e5ae212363 materials=d3f4c7c560d19db4 promotion_plan=188ae2294af9ef97 risks=df76f6731509316a
+[PASS] layout=tab_indent target_changed=True other_sections_byte_identical=4/4 roles=01c17e844b0c5849 materials=d485328ab5c787a7 promotion_plan=c034d89a5ca9def5 risks=6d1af9da2807cae5
+[PASS] layout=unicode_escaped target_changed=True other_sections_byte_identical=4/4 roles=877dd69aea56d043 materials=e672ab98db8d236d promotion_plan=1214dc6d450088f8 risks=9d8cdba3676bdd3b
+[PASS] layout=crlf target_changed=True other_sections_byte_identical=4/4 roles=c243e8984bcabf23 materials=b01677537c2cc5fc promotion_plan=6db63db7b8ab0de3 risks=89445668077abd6c
+[PASS] spans_parity=compact keys=5 identical_to_reference=True
+[PASS] spans_parity=indent_four keys=5 identical_to_reference=True
+[PASS] spans_parity=tab_indent keys=5 identical_to_reference=True
+[PASS] spans_parity=unicode_escaped keys=5 identical_to_reference=True
+[PASS] spans_parity=crlf keys=5 identical_to_reference=True
+[PASS] spans_parity=unknown_top_level_keys keys=7 identical_to_reference=True
+[PASS] malformed=root_not_object status=400 code=INVALID_SOURCE_DOCUMENT
+[PASS] malformed=trailing_comma status=400 code=INVALID_SOURCE_DOCUMENT
+[PASS] malformed=missing_section status=400 code=UNPARSEABLE_SOURCE_DOCUMENT
+[PASS] malformed=trailing_data status=400 code=UNPARSEABLE_SOURCE_DOCUMENT
+[PASS] malformed=duplicate_top_level_key status=400 code=DUPLICATE_TOP_LEVEL_KEY
+[PASS] malformed=duplicate_top_level_key_again status=400 code=DUPLICATE_TOP_LEVEL_KEY
+[PASS] malformed=lone_surrogate status=400 code=INVALID_SOURCE_DOCUMENT
+[PASS] e2e=unknown_section status=422 code=UNKNOWN_SECTION model_calls=0
+[PASS] e2e=effective_draft status=409 code=DRAFT_NOT_PENDING_REVIEW model_calls=0
+[PASS] e2e=normal_rewrite status=202 other_sections_sha256_equal=4/4 target_changed=True
+[PASS] e2e=instruction_too_long status=422 code=INSTRUCTION_TOO_LONG model_calls_unchanged=True
+[PASS] e2e=quota_precheck status=429 code=QUOTA_EXCEEDED new_rows=0 model_calls_unchanged=True
+RESULT: PASS cases=23
+
+EXIT=0

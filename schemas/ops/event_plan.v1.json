@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://clawhunt.example/schemas/ops/event_plan.v1.json",
+  "title": "ops.event_plan v1 活动方案输出 Schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "goal",
+    "agenda",
+    "roles",
+    "materials",
+    "promotion_plan",
+    "risks"
+  ],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40
+    },
+    "goal": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    },
+    "agenda": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 20,
+      "items": {
+        "$ref": "#/$defs/agenda_item"
+      }
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "$ref": "#/$defs/role_item"
+      }
+    },
+    "materials": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 40,
+      "items": {
+        "$ref": "#/$defs/material_item"
+      }
+    },
+    "promotion_plan": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 40,
+      "items": {
+        "$ref": "#/$defs/promotion_item"
+      }
+    },
+    "risks": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 20,
+      "items": {
+        "$ref": "#/$defs/risk_item"
+      }
+    }
+  },
+  "$defs": {
+    "agenda_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "start",
+        "end",
+        "title",
+        "format",
+        "owner_role"
+      ],
+      "properties": {
+        "start": {
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "end": {
+          "type": "string",
+          "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "purpose": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "开场",
+            "主题分享",
+            "圆桌讨论",
+            "资源对接",
+            "闭门问答",
+            "参观走访",
+            "自由交流"
+          ]
+        },
+        "owner_role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      }
+    },
+    "role_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "tasks",
+        "due"
+      ],
+      "properties": {
+        "role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "tasks": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80
+          }
+        },
+        "due": {
+          "type": "string",
+          "pattern": "^T[+-][0-9]+$"
+        }
+      }
+    },
+    "material_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "quantity",
+        "owner_role"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "quantity": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "owner_role": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      }
+    },
+    "promotion_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "day",
+        "channel",
+        "content"
+      ],
+      "properties": {
+        "day": {
+          "type": "string",
+          "pattern": "^T[+-][0-9]+$"
+        },
+        "channel": {
+          "type": "string",
+          "enum": [
+            "公众号",
+            "社群",
+            "海报",
+            "短信",
+            "站内信",
+            "官网"
+          ]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      }
+    },
+    "risk_item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "risk",
+        "likelihood",
+        "mitigation"
+      ],
+      "properties": {
+        "risk": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "likelihood": {
+          "type": "string",
+          "enum": [
+            "低",
+            "中",
+            "高"
+          ]
+        },
+        "mitigation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      }
+    }
+  }
+}

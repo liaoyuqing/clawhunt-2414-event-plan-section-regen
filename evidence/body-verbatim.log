@@ -1,0 +1,14 @@
+﻿$ python tools/check_body_verbatim.py --body <solution-body>
+SLICE app/ops/service.py:175-203 EXACT=True
+PY_COMPILE 1 EXIT 0
+SLICE app/ops/service.py:206-232 EXACT=True
+PY_COMPILE 2 EXIT 0
+SLICE app/ops/json_spans.py:33-57 EXACT=True
+PY_COMPILE 3 EXIT 0
+SLICE app/ops/service.py:235-252 EXACT=True
+PY_COMPILE 4 EXIT 0
+SLICE app/ops/splice.py:97-126 EXACT=True
+PY_COMPILE 5 EXIT 0
+SLICES=5 EXACT=5 NOT_IN_BODY=0
+PY_COMPILE_OK=5/5
+EXIT=0

@@ -1,0 +1,32 @@
+﻿$ MATRIX_VERBOSE=1 python -m pytest -o addopts= -q -s tests/test_noncanonical_source_matrix.py
+MATRIX indent2 spans=5 kept_same=4/4 readback=True
+.MATRIX indent4 spans=5 kept_same=4/4 readback=True
+.MATRIX tab spans=5 kept_same=4/4 readback=True
+.MATRIX compact spans=5 kept_same=4/4 readback=True
+.MATRIX sort_keys spans=5 kept_same=4/4 readback=True
+.MATRIX ensure_ascii spans=5 kept_same=4/4 readback=True
+.MATRIX trailing_newline spans=5 kept_same=4/4 readback=True
+.MATRIX trailing_space spans=5 kept_same=4/4 readback=True
+.MATRIX leading_space spans=5 kept_same=4/4 readback=True
+.MATRIX crlf spans=5 kept_same=4/4 readback=True
+.MATRIX braces_in_strings spans=5 kept_same=4/4 readback=True
+.MATRIX big_numbers spans=5 kept_same=4/4 readback=True
+.MATRIX empty_and_null spans=5 kept_same=4/4 readback=True
+.MATRIX escaped_ws_in_strings spans=5 kept_same=4/4 readback=True
+.MATRIX indent2 spans=5 kept_same=4/4 readback=True
+.MATRIX indent4 spans=5 kept_same=4/4 readback=True
+.MATRIX tab spans=5 kept_same=4/4 readback=True
+.MATRIX compact spans=5 kept_same=4/4 readback=True
+.MATRIX sort_keys spans=5 kept_same=4/4 readback=True
+.MATRIX ensure_ascii spans=5 kept_same=4/4 readback=True
+.MATRIX trailing_newline spans=5 kept_same=4/4 readback=True
+.MATRIX trailing_space spans=5 kept_same=4/4 readback=True
+.MATRIX leading_space spans=5 kept_same=4/4 readback=True
+.MATRIX crlf spans=5 kept_same=4/4 readback=True
+.MATRIX braces_in_strings spans=5 kept_same=4/4 readback=True
+.MATRIX big_numbers spans=5 kept_same=4/4 readback=True
+.MATRIX empty_and_null spans=5 kept_same=4/4 readback=True
+.MATRIX escaped_ws_in_strings spans=5 kept_same=4/4 readback=True
+.
+28 passed in 0.66s
+EXIT=0

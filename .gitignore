@@ -1,0 +1,22 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+*.egg-info/
+data/
+*.db
+*.sqlite3
+.env
+.env.*
+!env.example
+reports/
+.dsh-session-id
+# 复核包与工单管理文件不随工程入公开仓库（仅本地复核用）
+REVIEW.md
+BLOCKER.md
+HANDOFF.md
+DISPATCH.md
+REQUIREMENT.md
+session-id.txt

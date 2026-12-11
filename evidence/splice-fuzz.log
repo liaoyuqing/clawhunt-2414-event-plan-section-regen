@@ -1,0 +1,5 @@
+﻿$ python -m pytest -o addopts= -s -q --no-header --color=no tests/test_splice_fuzz.py tests/test_other_sections_identical.py tests/test_json_spans.py tests/test_json_spans_nested.py
+FUZZ CASES=50 STABLE=50 IDEMPOTENT=50
+...........................................
+43 passed in 1.25s
+EXIT=0

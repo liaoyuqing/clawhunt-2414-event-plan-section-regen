@@ -1,0 +1,9 @@
+[PII] draft contains phone/id/email, POST agenda -> HTTP 202
+[PII] redacted_counts={"EMAIL": 1, "ID": 1, "PHONE": 1}
+[PII] payload_contains_raw_pii=False raw_hits=0
+[PII] payload_contains_other_section_body=False
+[PII] payload_has_redaction_placeholder=True
+[PII] prompt_has_phone_placeholder=False
+[PII] target_section_bytes=508 other_section_bodies_bytes=0 full_draft_bytes=1584
+[PII] RESULT pii_redacted_and_non_target_masked=True
+[PII] ordinary_numbers_unchanged=True counts={}

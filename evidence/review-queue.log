@@ -1,0 +1,5 @@
+$ python -m pytest -o addopts= -q --no-header --color=no tests/test_review_queue.py
+...                                                                      [100%]
+3 passed in 0.28s
+
+EXIT=0

@@ -1,0 +1,5 @@
+[AC4] draft_id=19c26302-e761-4080-8c8e-778d21ede6a8 regenerate section=roles -> HTTP 202
+[AC4] before_sha256=8e00325865eb76687f49d65135e74f6e4b1e0b5d2bbc7558743fb41dcb8d8ee8
+[AC4] after_sha256 =8e00325865eb76687f49d65135e74f6e4b1e0b5d2bbc7558743fb41dcb8d8ee8
+[AC4] content_identical=True status_before=pending_review status_after=pending_review
+[AC4] RESULT original_draft_unchanged=True

@@ -1,0 +1,16 @@
+[AC1] POST /api/ops/event-plans/dcc8e29d-8bff-4677-ad1c-c70617e006ea/sections/agenda/regenerate -> HTTP 202
+[AC1] new_draft_id=f97aa3a4-905d-457f-91d8-cb1bb7d8717d parent_draft_id=dcc8e29d-8bff-4677-ad1c-c70617e006ea
+[AC1] target_span=[14,514) prefix_bytes_equal=True
+[AC1] suffix_bytes_equal=True len_before=2011 len_after=2056
+[AC1] roles raw_bytes_equal=True len=256
+[AC1] roles sha256=9a490ef513372409 == 9a490ef513372409
+[AC1] materials raw_bytes_equal=True len=207
+[AC1] materials sha256=ad4a98608ae36d1d == ad4a98608ae36d1d
+[AC1] promotion_plan raw_bytes_equal=True len=254
+[AC1] promotion_plan sha256=a25361fdbc98af71 == a25361fdbc98af71
+[AC1] risks raw_bytes_equal=True len=442
+[AC1] risks sha256=f192846d6559c668 == f192846d6559c668
+[AC1] agenda_changed=True (目标章节应发生变化)
+[AC1] recomposed_from_prefix+value+suffix=True middle_bytes=685
+[AC1] middle_parses_as_new_agenda=True
+[AC1] RESULT other_4_sections_raw_bytes_identical=True

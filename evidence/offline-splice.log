@@ -1,0 +1,8 @@
+DOC plain sections=5 slices=5 source_bytes=1752 target_changed=5/5 prefix_suffix_ok=True other_sections_ok=4/4 object_equal=True idempotent=True
+DOC nested sections=5 slices=5 source_bytes=1973 target_changed=5/5 prefix_suffix_ok=True other_sections_ok=4/4 object_equal=True idempotent=True
+DOC escape sections=5 slices=5 source_bytes=2233 target_changed=5/5 prefix_suffix_ok=True other_sections_ok=4/4 object_equal=True idempotent=True
+DOC unknown_keys sections=5 slices=5 source_bytes=2004 target_changed=5/5 prefix_suffix_ok=True other_sections_ok=4/4 object_equal=True idempotent=True
+DOC indent4 sections=5 slices=5 source_bytes=2212 target_changed=5/5 prefix_suffix_ok=True other_sections_ok=4/4 object_equal=True idempotent=True
+DOC crlf sections=5 slices=5 source_bytes=1827 target_changed=5/5 prefix_suffix_ok=True other_sections_ok=4/4 object_equal=True idempotent=True
+TAMPER rejected=True code=SPLICE_OUTSIDE_TARGET_CHANGED before=0781963c24a00423 after=0296afe728bacbad message=目标章节之前的字节发生变化：before=0781963c24a00423 after=0296afe728bacbad
+RESULT: PASS docs=6 slices=30 prefix_suffix_ok=True object_equal=True idempotent=True tamper_rejected=True

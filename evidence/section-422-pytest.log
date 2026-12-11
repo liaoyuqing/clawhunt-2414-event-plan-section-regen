@@ -1,0 +1,5 @@
+$ python -m pytest -o addopts= -q --no-header --color=no tests/test_section_422.py
+..........                                                               [100%]
+10 passed in 1.01s
+
+EXIT=0

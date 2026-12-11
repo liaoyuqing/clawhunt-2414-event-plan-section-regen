@@ -1,0 +1,5 @@
+﻿$ python -m pytest -o addopts= -q --no-header --color=no tests/test_quota.py
+........                                                                 [100%]
+8 passed in 0.37s
+
+EXIT=0

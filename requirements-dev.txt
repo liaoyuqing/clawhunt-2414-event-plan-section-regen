@@ -1,0 +1,4 @@
+-r requirements.txt
+pytest-asyncio==1.5.0
+pytest-randomly==3.16.0
+ruff==0.17.6

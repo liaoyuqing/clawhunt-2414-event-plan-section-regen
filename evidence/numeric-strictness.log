@@ -1,0 +1,48 @@
+============================= test session starts =============================
+collecting ... collected 22 items
+tests/test_nested_section_boundary.py::test_model_value_with_brackets_and_quotes_round_trips NESTED model_value_brackets kept_byte_identical=4/4 target_replaced=True
+PASSED
+tests/test_nested_section_boundary.py::test_nested_section_value_keeps_other_sections_bytes[bracket_soup] NESTED bracket_soup kept_byte_identical=4/4 target_replaced=True
+PASSED
+tests/test_nested_section_boundary.py::test_nested_section_value_keeps_other_sections_bytes[escaped_quotes] NESTED escaped_quotes kept_byte_identical=4/4 target_replaced=True
+PASSED
+tests/test_nested_section_boundary.py::test_nested_section_value_keeps_other_sections_bytes[nested_arrays] NESTED nested_arrays kept_byte_identical=4/4 target_replaced=True
+PASSED
+tests/test_nested_section_boundary.py::test_nested_section_value_keeps_other_sections_bytes[deep_nested_object] NESTED deep_nested_object kept_byte_identical=4/4 target_replaced=True
+PASSED
+tests/test_numeric_strictness_matrix.py::test_model_non_finite_value_is_rejected_without_writing NUMERIC model_inf status=502 code=MODEL_OUTPUT_INVALID reason=non_finite_number drafts_delta=0
+PASSED
+tests/test_numeric_strictness_matrix.py::test_model_non_finite_number_literal_overflow_is_rejected NUMERIC model_1e400 status=502 code=MODEL_OUTPUT_INVALID reason=non_finite_number drafts_delta=0
+PASSED
+tests/test_numeric_strictness_matrix.py::test_non_finite_source_is_rejected_before_any_write[negative_infinity] NUMERIC-SOURCE negative_infinity status=400 reason=non_finite_number drafts_delta=0 quota_delta=0 outbox_delta=0 model_calls=0
+PASSED
+tests/test_numeric_strictness_matrix.py::test_numeric_typography_source_rewrites_without_touching_other_sections[underflow_1e_400] NUMERIC underflow_1e_400 other_sections_byte_identical=4/4 strict=True
+PASSED
+tests/test_numeric_strictness_matrix.py::test_numeric_typography_source_rewrites_without_touching_other_sections[negative_zero_int] NUMERIC negative_zero_int other_sections_byte_identical=4/4 strict=True
+PASSED
+tests/test_numeric_strictness_matrix.py::test_numeric_typography_source_rewrites_without_touching_other_sections[float_repr_tail] NUMERIC float_repr_tail other_sections_byte_identical=4/4 strict=True
+PASSED
+tests/test_numeric_strictness_matrix.py::test_numeric_typography_source_rewrites_without_touching_other_sections[exponent_upper] NUMERIC exponent_upper other_sections_byte_identical=4/4 strict=True
+PASSED
+tests/test_numeric_strictness_matrix.py::test_non_finite_source_is_rejected_before_any_write[infinity] NUMERIC-SOURCE infinity status=400 reason=non_finite_number drafts_delta=0 quota_delta=0 outbox_delta=0 model_calls=0
+PASSED
+tests/test_numeric_strictness_matrix.py::test_non_finite_source_is_rejected_before_any_write[nan] NUMERIC-SOURCE nan status=400 reason=non_finite_number drafts_delta=0 quota_delta=0 outbox_delta=0 model_calls=0
+PASSED
+tests/test_numeric_strictness_matrix.py::test_non_finite_source_is_rejected_before_any_write[overflow_1e400] NUMERIC-SOURCE overflow_1e400 status=400 reason=non_finite_number drafts_delta=0 quota_delta=0 outbox_delta=0 model_calls=0
+PASSED
+tests/test_numeric_strictness_matrix.py::test_numeric_typography_source_rewrites_without_touching_other_sections[trailing_zero] NUMERIC trailing_zero other_sections_byte_identical=4/4 strict=True
+PASSED
+tests/test_numeric_strictness_matrix.py::test_numeric_typography_source_rewrites_without_touching_other_sections[plain_zero] NUMERIC plain_zero other_sections_byte_identical=4/4 strict=True
+PASSED
+tests/test_numeric_strictness_matrix.py::test_strict_dumps_and_splice_refuse_non_finite_values NUMERIC strict_dumps inf/nan -> 502 MODEL_OUTPUT_INVALID reason=non_finite_number
+PASSED
+tests/test_numeric_strictness_matrix.py::test_numeric_typography_source_rewrites_without_touching_other_sections[plain_integer] NUMERIC plain_integer other_sections_byte_identical=4/4 strict=True
+PASSED
+tests/test_numeric_strictness_matrix.py::test_numeric_typography_source_rewrites_without_touching_other_sections[big_integer] NUMERIC big_integer other_sections_byte_identical=4/4 strict=True
+PASSED
+tests/test_numeric_strictness_matrix.py::test_numeric_typography_source_rewrites_without_touching_other_sections[near_max_double] NUMERIC near_max_double other_sections_byte_identical=4/4 strict=True
+PASSED
+tests/test_numeric_strictness_matrix.py::test_numeric_typography_source_rewrites_without_touching_other_sections[negative_zero_float] NUMERIC negative_zero_float other_sections_byte_identical=4/4 strict=True
+PASSED
+============================= 22 passed in 1.88s ==============================
+EXIT=0

@@ -1,0 +1,4 @@
+[AC2] draft.status=effective POST -> HTTP 409
+[AC2] body={"code": "DRAFT_NOT_PENDING_REVIEW", "detail": {"current_status": "effective", "required_status": "pending_review"}, "message": "源草稿当前状态不允许分节重写"}
+[AC2] delta_model_calls=0 delta_queue_items=0 delta_quota_used=0
+[AC2] RESULT status_409_and_no_side_effect=True

@@ -1,0 +1,30 @@
+# 干净副本终态复核（r53）
+
+DATE: 2026-12-11 (Asia/Shanghai)
+VERIFIED_COMMIT: d4cd9df4ef78f988b2ff9944a417741600333839 (r53 代码/测试提交)
+METHOD: 公开归档匿名复拉（codeload tar.gz，无 token、无 cookie）→ 解包 → 原样运行
+ARCHIVE: HTTP 200, 187966 bytes
+TREE: 205 文件 / 623351 字节（API tree 与解包实测一致，含本日志上一版）
+PYTHON: 3.11.9
+PYTEST: 8.3.4
+
+[1] python -m pytest -o addopts= -q
+.... (100%)
+352 passed, 1 skipped in 15.89s
+PYTEST_EXIT: 0
+
+[2] python scripts/verify_offline.py
+RESULT: PASS cases=23
+VERIFY_EXIT: 0
+
+[3] python scripts/splice_demo.py
+TAMPER rejected=True code=SPLICE_OUTSIDE_TARGET_CHANGED before=0781963c24a00423 after=0296afe728bacbad
+RESULT: PASS docs=6 slices=30 prefix_suffix_ok=True object_equal=True idempotent=True tamper_rejected=True
+SPLICE_EXIT: 0
+
+[4] python scripts/check_requirements_pinned.py
+RESULT: PASS packages=10
+REQ_EXIT: 0
+
+NOTE: 本日志在 r53 推送后按匿名复拉结果重写：上一版（1517B）在推送前以本地干净 clone 记录，字节数 623539、文件数 205；本版改为公开归档实测数字。
+NOTE: 本版相对 d4cd9df 只改本文件，代码、测试、脚本零改动；因此本日志是远端树与被验证树之间的唯一差异。

@@ -1,0 +1,13 @@
+PG16_SERVER: PostgreSQL 16.16
+DB_URL: postgresql+psycopg://postgres:<redacted>@<host>/clawhunt2414_r53
+INFO  [alembic.runtime.migration] Context impl PostgresqlImpl.
+INFO  [alembic.runtime.migration] Will assume transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade  -> 20261209_0001
+INFO  [alembic.runtime.migration] Running upgrade 20261209_0001 -> 20261209_0002
+INFO  [alembic.runtime.migration] Running upgrade 20261209_0002 -> 20261209_0003
+INFO  [alembic.runtime.migration] Running upgrade 20261209_0003 -> 20261209_0007
+INFO  [alembic.runtime.migration] Running upgrade 20261209_0007 -> 20261209_0008
+INFO  [alembic.runtime.migration] Running upgrade 20261209_0008 -> 20261210_0009, 给草稿增加原文文本列：字节保真的唯一基准。
+INFO  [alembic.runtime.migration] Running upgrade 20261210_0009 -> 20261210_0010, 给草稿增加 instruction 列，并在数据库层限制 200 字。
+
+ALEMBIC_EXIT: 0

@@ -1,0 +1,42 @@
+$ python tools/ac_evidence.py
+AC|状态项|期望值|实测值|证据文件
+AC1|agenda 重写后其余 4 章节原始字节切片一致|True|True|evidence/ac1-byte-identical.log
+AC1|目标章节 agenda 确实发生变化|True|True|evidence/ac1-byte-identical.log
+AC2|源草稿非 pending_review 时 HTTP 状态码|409|409|evidence/ac2-status-409.log
+AC2|错误码|DRAFT_NOT_PENDING_REVIEW|DRAFT_NOT_PENDING_REVIEW|evidence/ac2-status-409.log
+AC2|409 时不调模型/不入队/不扣额度（增量）|delta_model_calls=0,delta_queue=0,delta_quota=0|delta_model_calls=0,delta_queue=0,delta_quota=0|evidence/ac2-status-409.log
+AC3|section 不在 5 种取值内时 HTTP 状态码（框架枚举校验）|422|422|evidence/ac3-section-422.log
+AC3|错误码与允许取值|UNKNOWN_SECTION,5|UNKNOWN_SECTION,5|evidence/ac3-section-422.log
+AC4|原草稿内容重写前后一致|True|True|evidence/ac4-original-unchanged.log
+AC4|原草稿状态重写前后一致|pending_review|pending_review|evidence/ac4-original-unchanged.log
+SEC|缺身份头 返回 401|401,OPERATOR_NOT_AUTHENTICATED|401,OPERATOR_NOT_AUTHENTICATED|evidence/security-identity.log
+SEC|只有 X-Operator-Id 无签名 返回 401|401,SIGNATURE_INVALID|401,SIGNATURE_INVALID|evidence/security-identity.log
+SEC|身份头格式非法 返回 401|401,OPERATOR_NOT_AUTHENTICATED|401,OPERATOR_NOT_AUTHENTICATED|evidence/security-identity.log
+SEC|无密钥映射的操作人（签名无法校验）返回 401|401,SIGNATURE_INVALID|401,SIGNATURE_INVALID|evidence/security-identity.log
+SEC|有密钥但不在 operators 表的操作人 返回 403|403,OPERATOR_FORBIDDEN|403,OPERATOR_FORBIDDEN|evidence/security-identity.log
+SEC|已停用操作人（签名有效）返回 403|403,OPERATOR_FORBIDDEN|403,OPERATOR_FORBIDDEN|evidence/security-identity.log
+SEC|draft_id 含非法字符 返回 422|422,INVALID_DRAFT_ID|422,INVALID_DRAFT_ID|evidence/security-identity.log
+SEC|instruction 超 200 字 返回 422|422,INSTRUCTION_TOO_LONG|422,INSTRUCTION_TOO_LONG|evidence/security-identity.log
+SIG|签名错误 返回 401|401,SIGNATURE_INVALID|401,SIGNATURE_INVALID|evidence/security-signature.log
+SIG|时间戳超出 ±120s 返回 401|401,OPERATOR_TIMESTAMP_OUT_OF_WINDOW|401,OPERATOR_TIMESTAMP_OUT_OF_WINDOW|evidence/security-signature.log
+SIG|同一签名重放（仍在 120s 窗口内）返回 401|401,SIGNATURE_INVALID|401,SIGNATURE_INVALID|evidence/security-signature.log
+SIG|时间窗口|120|120|evidence/security-signature.log
+SIG|签名正确 返回 202|202|202|evidence/security-signature.log
+SIG|签名恒强制（无未签名放行分支）|True|True|evidence/security-signature.log
+SIG|重放守卫作用域|database|database|evidence/security-signature.log
+SIG|跨实例重放（两个独立 app）返回|401|401|evidence/security-signature.log
+INJ|注入样例只重写目标章节，其余 4 章节逐字节一致|True|True|evidence/prompt-injection.log
+INJ|指令以 user_instruction JSON 字段传入且模板占位符渲染完毕|True|True|evidence/prompt-injection.log
+INJ|模型输出含其它章节键 返回 502|502,MODEL_OUTPUT_REJECTED|502,MODEL_OUTPUT_REJECTED|evidence/prompt-injection.log
+INJ|越界输出不写草稿、任务置 failed|drafts_delta=0,status=failed|drafts_delta=0,status=failed|evidence/prompt-injection.log
+PII|提示词 payload 不含原值（手机号/身份证/邮箱）|False|False|evidence/pii-redaction.log
+PII|脱敏命中计数 phone/id/email|1/1/1|1/1/1|evidence/pii-redaction.log
+PII|提示词包含完整当前稿（已脱敏）|True|True|evidence/pii-redaction.log
+PII|订单号/金额/时间戳/批次号不被误脱敏|True|True|evidence/pii-redaction.log
+DEMO|python -m app.demo 4 行 AC + 随机密钥指纹|True|True|evidence/demo-offline.log
+SIG|并发同签名（两线程两实例）HTTP 状态码|202,401|202,401|evidence/replay-concurrency.log
+SIG|先写后判（INSERT ON CONFLICT，无 check-then-act）|True|True|evidence/replay-concurrency.log
+SAFE|源稿含 Infinity/-Infinity/NaN/1e400 返回 400（detail.reason=non_finite_number）且零副作用|400,INVALID_SOURCE_DOCUMENT,reason=non_finite_number|400,INVALID_SOURCE_DOCUMENT,reason=non_finite_number|evidence/numeric-strictness.log
+SAFE|模型给出非有限数值返回 502 且不写库|502,MODEL_OUTPUT_INVALID|502,MODEL_OUTPUT_INVALID|evidence/numeric-strictness.log
+ALL_AC_OK=True
+EXIT=0

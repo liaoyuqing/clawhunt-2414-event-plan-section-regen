@@ -1,0 +1,6 @@
+﻿$ python -m pytest -o addopts= -q --no-header --color=no tests/test_json_spans.py tests/test_json_spans_reference_parity.py tests/test_quota.py tests/test_transaction_gate.py
+........................................................................ [ 80%]
+..................                                                       [100%]
+90 passed in 1.79s
+
+EXIT=0

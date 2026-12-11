@@ -1,0 +1,5 @@
+$ python -m pytest -o addopts= -q --no-header --color=no tests/test_span_guard_negative.py
+.....                                                                    [100%]
+5 passed in 0.52s
+
+EXIT=0
