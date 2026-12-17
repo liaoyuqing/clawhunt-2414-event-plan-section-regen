@@ -41,9 +41,7 @@ from app.ops.canonical import (
     unchanged_sections,
 )
 from app.ops.json_spans import JsonSpanError
-from app.ops.prompt_redact import mask_non_target_fields
 from app.ops.prompt_template import _neutralize, load_template
-from app.ops.redact import merge_counts, redact_json, redact_pii
 from app.ops.quota import QuotaDecision, consume, peek
 from app.ops.section_validation import validate_section
 from app.ops.source_gate import gate_source_text
@@ -271,29 +269,22 @@ def build_prompt_context(
     current_content: dict[str, Any],
     template_path: str | None = None,
     sub_schema: dict[str, Any] | None = None,
-) -> tuple[str, dict[str, int]]:
-    '''最小上下文：只有目标章节原文出网，其余顶层键的值一律替换为固定占位。
+) -> str:
+    """完整当前稿只读上下文：把整份当前稿原文交给模型，只让它输出目标章节。
 
-    发出去的草稿文本 = 目标章节原值 + 其余键（title/goal/另外 4 个章节）的键名与
-    MASK 占位串（见 app.ops.prompt_redact）。模型看不到非目标章节的任何原文，也就
-    没有内容可复述或泄露。
-
-    脱敏在遮蔽之前、按字段逐个做（redact_json），不是在序列化字符串上做：计数覆盖
-    整份草稿（便于核对命中了哪些字段），但出网文本里非目标键的原值已全部被遮蔽。
-    '''
+    订单原文要求「把完整的当前稿作为只读上下文，只让模型输出该章节」：
+    <current_draft> 是 strict_dumps(current_content) 的完整当前稿（title/goal 与五个
+    章节原文都在，不做字段脱敏，也不把非目标章节替换成任何占位串）；<target_section>
+    是目标章节切片。模型只被允许输出目标章节，写回仍由原始字节区间拼接完成。
+    """
     # 默认模板路径跟着代码走，不依赖配置或环境变量。
     template = load_template(template_path or DEFAULT_PROMPT_PATH)
     sub = sub_schema if sub_schema is not None else subschema_for(section)
-    # 逐字段脱敏（发生在序列化之前）：每个字符串值单独替换，计数覆盖全稿。
-    redacted_content, counts = redact_json(current_content)
-    # 遮蔽非目标键：先脱敏再遮蔽，保证任何路径下原值都不会进提示词。
-    masked_content = mask_non_target_fields(redacted_content, section)
     # 进提示词前的序列化同样走 strict_dumps：值里若有非有限数，这里就 502，
     # 不会把 Infinity 文本塞进提示词或后续拼接结果。
-    target_text = strict_dumps(masked_content.get(section), indent=2, sort_keys=True)
-    current_draft_text = strict_dumps(masked_content, indent=2, sort_keys=True)
-    clean_instruction, instruction_counts = redact_pii(sanitize_instruction(instruction))
-    counts = merge_counts([counts, instruction_counts])
+    target_text = strict_dumps(current_content.get(section), indent=2, sort_keys=True)
+    current_draft_text = strict_dumps(current_content, indent=2, sort_keys=True)
+    clean_instruction = sanitize_instruction(instruction)
     # 所有进入提示词的值先做 unicode 转义：JSON 解析后语义不变，
     # 但渲染文本里不会出现可闭合数据区的字面串。
     instruction_value = '{"user_instruction": ' + _neutralize(clean_instruction) + '}'
@@ -308,7 +299,7 @@ def build_prompt_context(
             'sub_schema': _neutralize(sub, json_text=True),
         }
     )
-    return prompt, counts
+    return prompt
 
 
 def render_prompt(
@@ -325,7 +316,7 @@ def render_prompt(
         current_content=current_content,
         template_path=template_path,
         sub_schema=sub_schema,
-    )[0]
+    )
 
 
 def regenerate_section(

@@ -49,7 +49,6 @@ from app.main import create_app  # noqa: E402
 from app.models import Base, ModelCallQuota, OpsEventPlanDraft, OpsJob  # noqa: E402
 from sqlalchemy import func, select  # noqa: E402
 from app.ops.event_plan_schema import SECTIONS  # noqa: E402
-from app.ops.redact import redact_pii  # noqa: E402
 from app.ops.service import build_prompt_context  # noqa: E402
 from app.ops.canonical import canonical_bytes, canonical_section_bytes, canonical_text  # noqa: E402
 from app.ops.json_spans import top_level_spans  # noqa: E402
@@ -369,44 +368,56 @@ def main() -> int:
         rows.append(('INJ', '模型输出含其它章节键 返回 502', '502,MODEL_OUTPUT_REJECTED', str(r_rej.status_code) + ',' + str(rej_body.get('code')), 'evidence/prompt-injection.log'))
         rows.append(('INJ', '越界输出不写草稿、任务置 failed', 'drafts_delta=0,status=failed', 'drafts_delta=' + str(drafts_after - drafts_before) + ',status=' + str(failed_job.status if failed_job else None), 'evidence/prompt-injection.log'))
 
-        # ---- 安全：最小上下文 + PII 脱敏（原值不出网）----
-        pii: list[str] = []
+        # ---- 订单原文：完整当前稿作为只读上下文（含 PII 原值，不做脱敏/遮蔽）----
+        full: list[str] = []
         phone, id_card, email = '13800138000', '11010519491231002X', 'ops-demo@example.com'
+        ordinary = (
+            '订单号 202612091234567891，金额 1234567890，'
+            '时间 2026-12-09T15:00:00+08:00，批次 BATCH-20261209-001'
+        )
         content = json.loads(json.dumps(SAMPLE_CONTENT))
+        content['title'] = ordinary
         content['agenda'][0]['purpose'] = '拨打 ' + phone + ' 确认到场'
         content['roles'][0]['tasks'].append('核对证件 ' + id_card)
         content['promotion_plan'][0]['content'] = '报名邮件发至 ' + email
         d10 = seed(session, 'pending_review', content)
         r_pii = client.post(path_for(d10.id, 'agenda'), json={'instruction': '议程压缩到 2 小时'})
-        pii.append(line('PII', 'draft contains phone/id/email, POST agenda -> HTTP ' + str(r_pii.status_code)))
+        full.append(line('FULL', 'draft contains phone/id/email plus ordinary identifiers; POST agenda -> HTTP ' + str(r_pii.status_code)))
         pii_prompt = app.state.model_gateway.calls[-1].prompt
-        _, counts = build_prompt_context(
-            section='agenda',
-            instruction='议程压缩到 2 小时',
-            current_content=d10.content,
-        )
+        prompt_draft = json.loads(pii_prompt.rsplit('<current_draft>', 1)[1].split('</current_draft>', 1)[0].strip())
+        prompt_target = json.loads(pii_prompt.rsplit('<target_section>', 1)[1].split('</target_section>', 1)[0].strip())
         raw_hits = [v for v in (phone, id_card, email) if v in pii_prompt]
-        other_body_absent = '统筹流程' not in pii_prompt
-        pii.append(line('PII', 'redacted_counts=' + json.dumps(counts, ensure_ascii=False, sort_keys=True)))
-        pii.append(line('PII', 'payload_contains_raw_pii=' + str(bool(raw_hits)) + ' raw_hits=' + str(len(raw_hits))))
-        pii.append(line('PII', 'payload_contains_other_section_body=' + str(not other_body_absent)))
-        pii.append(line('PII', 'payload_has_redaction_placeholder=' + str('[REDACTED_NON_TARGET_SECTION]' in pii_prompt)))
-        pii.append(line('PII', 'prompt_has_phone_placeholder=' + str('<PHONE>' in pii_prompt)))
-        target_bytes = len(json.dumps(d10.content['agenda'], ensure_ascii=False).encode('utf-8'))
-        pii.append(line('PII', 'target_section_bytes=' + str(target_bytes) + ' other_section_bodies_bytes=0 full_draft_bytes=' + str(len(json.dumps(d10.content, ensure_ascii=False).encode('utf-8')))))
-        pii_ok = r_pii.status_code == 202 and not raw_hits and other_body_absent and counts == {'ID': 1, 'PHONE': 1, 'EMAIL': 1}
-        pii.append(line('PII', 'RESULT pii_redacted_and_non_target_masked=' + str(pii_ok)))
-        ordinary = (
-            '订单号 202612091234567891，金额 1234567890，'
-            '时间 2026-12-09T15:00:00+08:00，批次 BATCH-20261209-001'
+        full_equal = prompt_draft == d10.content
+        target_equal = prompt_target == d10.content['agenda']
+        placeholders_absent = ('[REDACTED_NON_TARGET_SECTION]' not in pii_prompt
+                               and 'PHONE' not in pii_prompt and 'EMAIL' not in pii_prompt and 'CARD' not in pii_prompt)
+        ordinary_unchanged = prompt_draft.get('title') == ordinary
+        child_id = uuid.UUID(r_pii.json()['draft_id']) if r_pii.status_code == 202 else None
+        session.expire_all()
+        child = session.get(OpsEventPlanDraft, child_id) if child_id is not None else None
+        source_bytes = d10.content_text.encode('utf-8')
+        after_bytes = child.content_text.encode('utf-8') if child is not None else b''
+        other_sections_identical = child is not None and all(
+            raw_section_slice(source_bytes, s) == raw_section_slice(after_bytes, s) for s in OTHER
         )
-        ordinary_out, ordinary_counts = redact_pii(ordinary)
-        pii.append(line('PII', 'ordinary_numbers_unchanged=' + str(ordinary_out == ordinary) + ' counts=' + json.dumps(ordinary_counts, ensure_ascii=False, sort_keys=True)))
-        write('pii-redaction.log', pii)
-        rows.append(('PII', '提示词 payload 不含原值（手机号/身份证/邮箱）', 'False', str(bool(raw_hits)), 'evidence/pii-redaction.log'))
-        rows.append(('PII', '脱敏命中计数 phone/id/email', '1/1/1', str(counts.get('PHONE')) + '/' + str(counts.get('ID')) + '/' + str(counts.get('EMAIL')), 'evidence/pii-redaction.log'))
-        rows.append(('PII', '提示词只含目标章节，非目标章节正文已遮蔽', 'True', str(other_body_absent), 'evidence/pii-redaction.log'))
-        rows.append(('PII', '订单号/金额/时间戳/批次号不被误脱敏', 'True', str(ordinary_out == ordinary), 'evidence/pii-redaction.log'))
+        target_changed = child is not None and raw_section_slice(source_bytes, 'agenda') != raw_section_slice(after_bytes, 'agenda')
+        full.append(line('FULL', 'payload_raw_pii_hits=' + str(len(raw_hits))))
+        full.append(line('FULL', 'current_draft_equals_full_current_document=' + str(full_equal)))
+        full.append(line('FULL', 'target_section_equals_current_agenda=' + str(target_equal)))
+        full.append(line('FULL', 'masking_or_redaction_placeholders_absent=' + str(placeholders_absent)))
+        full.append(line('FULL', 'ordinary_identifiers_verbatim=' + str(ordinary_unchanged)))
+        full.append(line('FULL', 'other_sections_byte_identical=' + str(other_sections_identical) + ' target_section_changed=' + str(target_changed)))
+        full.append(line('FULL', 'current_draft_bytes=' + str(len(json.dumps(prompt_draft, ensure_ascii=False, sort_keys=True).encode('utf-8'))) + ' target_section_bytes=' + str(len(json.dumps(prompt_target, ensure_ascii=False, sort_keys=True).encode('utf-8')))))
+        pii_ok = (r_pii.status_code == 202 and len(raw_hits) == 3 and full_equal and target_equal
+                  and placeholders_absent and ordinary_unchanged and other_sections_identical and target_changed)
+        full.append(line('FULL', 'RESULT full_draft_prompt_ok=' + str(pii_ok)))
+        write('prompt-full-draft-check.log', full)
+        rows.append(('FULL', '完整当前稿进入 <current_draft>（含 PII 原值；原值命中数）', '3', str(len(raw_hits)), 'evidence/prompt-full-draft-check.log'))
+        rows.append(('FULL', '<current_draft> 解析后与当前稿逐字段相等', 'True', str(full_equal), 'evidence/prompt-full-draft-check.log'))
+        rows.append(('FULL', '目标章节切片等于当前稿目标章节', 'True', str(target_equal), 'evidence/prompt-full-draft-check.log'))
+        rows.append(('FULL', '无遮蔽/脱敏占位符', 'True', str(placeholders_absent), 'evidence/prompt-full-draft-check.log'))
+        rows.append(('FULL', '订单号/金额/时间戳/批次号原文逐字保留', 'True', str(ordinary_unchanged), 'evidence/prompt-full-draft-check.log'))
+        rows.append(('FULL', '端到端 202 且其余 4 章节逐字节不变、目标章节已重写', 'True', str(other_sections_identical and target_changed), 'evidence/prompt-full-draft-check.log'))
 
         # ---- 离线确定性演示 + 并发重放（子进程实跑，非人工填写）----
         demo_proc = subprocess.run(

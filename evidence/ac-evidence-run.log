@@ -29,10 +29,12 @@ INJ|注入样例只重写目标章节，其余 4 章节逐字节一致|True|True
 INJ|指令以 user_instruction JSON 字段传入且模板占位符渲染完毕|True|True|evidence/prompt-injection.log
 INJ|模型输出含其它章节键 返回 502|502,MODEL_OUTPUT_REJECTED|502,MODEL_OUTPUT_REJECTED|evidence/prompt-injection.log
 INJ|越界输出不写草稿、任务置 failed|drafts_delta=0,status=failed|drafts_delta=0,status=failed|evidence/prompt-injection.log
-PII|提示词 payload 不含原值（手机号/身份证/邮箱）|False|False|evidence/pii-redaction.log
-PII|脱敏命中计数 phone/id/email|1/1/1|1/1/1|evidence/pii-redaction.log
-PII|提示词包含完整当前稿（已脱敏）|True|True|evidence/pii-redaction.log
-PII|订单号/金额/时间戳/批次号不被误脱敏|True|True|evidence/pii-redaction.log
+FULL|完整当前稿进入 <current_draft>（含 PII 原值；原值命中数）|3|3|evidence/prompt-full-draft-check.log
+FULL|<current_draft> 解析后与当前稿逐字段相等|True|True|evidence/prompt-full-draft-check.log
+FULL|目标章节切片等于当前稿目标章节|True|True|evidence/prompt-full-draft-check.log
+FULL|无遮蔽/脱敏占位符|True|True|evidence/prompt-full-draft-check.log
+FULL|订单号/金额/时间戳/批次号原文逐字保留|True|True|evidence/prompt-full-draft-check.log
+FULL|端到端 202 且其余 4 章节逐字节不变、目标章节已重写|True|True|evidence/prompt-full-draft-check.log
 DEMO|python -m app.demo 4 行 AC + 随机密钥指纹|True|True|evidence/demo-offline.log
 SIG|并发同签名（两线程两实例）HTTP 状态码|202,401|202,401|evidence/replay-concurrency.log
 SIG|先写后判（INSERT ON CONFLICT，无 check-then-act）|True|True|evidence/replay-concurrency.log

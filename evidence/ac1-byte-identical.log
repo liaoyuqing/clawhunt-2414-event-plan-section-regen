@@ -1,5 +1,5 @@
-[AC1] POST /api/ops/event-plans/dcc8e29d-8bff-4677-ad1c-c70617e006ea/sections/agenda/regenerate -> HTTP 202
-[AC1] new_draft_id=f97aa3a4-905d-457f-91d8-cb1bb7d8717d parent_draft_id=dcc8e29d-8bff-4677-ad1c-c70617e006ea
+[AC1] POST /api/ops/event-plans/0e30959f-6ccc-4f68-aa58-0f71b88bf6bb/sections/agenda/regenerate -> HTTP 202
+[AC1] new_draft_id=c33b07bb-c189-42ce-a283-e458b288493a parent_draft_id=0e30959f-6ccc-4f68-aa58-0f71b88bf6bb
 [AC1] target_span=[14,514) prefix_bytes_equal=True
 [AC1] suffix_bytes_equal=True len_before=2011 len_after=2056
 [AC1] roles raw_bytes_equal=True len=256

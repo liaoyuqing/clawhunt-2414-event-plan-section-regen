@@ -1,5 +1,5 @@
-$ python -m pytest -o addopts= -q --no-header --color=no tests/test_prompt_neutralize.py
+$ python -m pytest -o addopts= -q tests/test_prompt_neutralize.py
 ...........                                                              [100%]
-11 passed in 0.67s
+11 passed in 1.03s
 
 EXIT=0

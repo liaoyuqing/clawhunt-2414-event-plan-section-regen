@@ -1,0 +1,9 @@
+[FULL] draft contains phone/id/email plus ordinary identifiers; POST agenda -> HTTP 202
+[FULL] payload_raw_pii_hits=3
+[FULL] current_draft_equals_full_current_document=True
+[FULL] target_section_equals_current_agenda=True
+[FULL] masking_or_redaction_placeholders_absent=True
+[FULL] ordinary_identifiers_verbatim=True
+[FULL] other_sections_byte_identical=True target_section_changed=True
+[FULL] current_draft_bytes=1668 target_section_bytes=508
+[FULL] RESULT full_draft_prompt_ok=True
